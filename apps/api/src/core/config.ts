@@ -57,7 +57,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     llmProvider,
     llmFallback: pick(env.LLM_FALLBACK) ?? fallbackDefault,
     geminiKey,
-    geminiModel: opt(env.GEMINI_MODEL) ?? 'gemini-2.5-flash',
+    geminiModel: opt(env.GEMINI_MODEL) ?? 'gemini-3.5-flash-lite',
     groqKey,
     groqModel: opt(env.GROQ_MODEL) ?? 'openai/gpt-oss-120b',
     deepgramKey: opt(env.DEEPGRAM_API_KEY),

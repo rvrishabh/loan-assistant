@@ -54,7 +54,7 @@ export class GeminiAdapter implements LlmAdapter {
       systemInstruction: { parts: [{ text: req.system }] },
       contents: this.contents(req.messages),
       tools: [{ functionDeclarations: req.tools.map((t) => ({ name: t.name, description: t.description, parameters: geminiSchema(t.parameters) })) }],
-      generationConfig: { temperature: 0.2, maxOutputTokens: 700, ...(this.model.includes('2.5') ? { thinkingConfig: { thinkingBudget: 0 } } : {}) },
+      generationConfig: { temperature: 0.2, maxOutputTokens: 700, ...(this.model.includes('2.5') ? { thinkingConfig: { thinkingBudget: 0 } } : /gemini-3/.test(this.model) ? { thinkingConfig: { thinkingLevel: 'minimal' } } : {}) },
     };
     const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': this.key }, body: JSON.stringify(body), signal: req.signal });
     if (!res.ok || !res.body) {
