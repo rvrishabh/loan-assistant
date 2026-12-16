@@ -1,6 +1,24 @@
 import { LlmError, type LlmAdapter, type LlmEvent, type LlmRequest, type Message } from './types';
 import { sseData } from './sse';
 
+const ALLOWED = new Set(['type', 'format', 'description', 'nullable', 'enum', 'properties', 'required', 'items', 'minimum', 'maximum', 'minItems', 'maxItems', 'anyOf', 'title']);
+
+/** Gemini accepts an OpenAPI subset of JSON Schema. Zod emits keys such as exclusiveMinimum and additionalProperties that it rejects with HTTP 400. */
+export function geminiSchema(node: any): any {
+  if (Array.isArray(node)) return node.map(geminiSchema);
+  if (!node || typeof node !== 'object') return node;
+  const out: Record<string, any> = {};
+  for (const [k, v] of Object.entries(node)) {
+    if (k === 'properties' && v && typeof v === 'object') out.properties = Object.fromEntries(Object.entries(v).map(([pk, pv]) => [pk, geminiSchema(pv)]));
+    else if (k === 'exclusiveMinimum' && typeof v === 'number') out.minimum ??= v;
+    else if (k === 'exclusiveMaximum' && typeof v === 'number') out.maximum ??= v;
+    else if (k === 'const') out.enum = [v];
+    else if (k === 'type' && Array.isArray(v)) { out.type = v.find((t) => t !== 'null') ?? 'string'; if (v.includes('null')) out.nullable = true; }
+    else if (ALLOWED.has(k)) out[k] = geminiSchema(v);
+  }
+  return out;
+}
+
 /** Gemini REST streaming adapter with function calling. Not exercised without a key; see ARCHITECTURE.md. */
 export class GeminiAdapter implements LlmAdapter {
   readonly name: string;
@@ -35,7 +53,7 @@ export class GeminiAdapter implements LlmAdapter {
     const body: Record<string, unknown> = {
       systemInstruction: { parts: [{ text: req.system }] },
       contents: this.contents(req.messages),
-      tools: [{ functionDeclarations: req.tools.map((t) => ({ name: t.name, description: t.description, parameters: t.parameters })) }],
+      tools: [{ functionDeclarations: req.tools.map((t) => ({ name: t.name, description: t.description, parameters: geminiSchema(t.parameters) })) }],
       generationConfig: { temperature: 0.2, maxOutputTokens: 700, ...(this.model.includes('2.5') ? { thinkingConfig: { thinkingBudget: 0 } } : {}) },
     };
     const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': this.key }, body: JSON.stringify(body), signal: req.signal });
