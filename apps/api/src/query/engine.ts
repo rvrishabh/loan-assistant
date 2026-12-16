@@ -1,5 +1,5 @@
 import {
-  analyzeEscrow, extraPaymentEffect, formatDate, formatRate, formatUsd, payoffQuote, PayoffError, todayIso, daysBetween,
+  analyzeEscrow, extraPaymentEffect, remainingSchedule, formatDate, formatRate, formatUsd, payoffQuote, PayoffError, todayIso, daysBetween,
   type Cents, type IsoDate,
 } from '@loan/domain';
 import type { Evidence } from '@loan/contracts';
@@ -83,6 +83,24 @@ export class QueryEngine {
       if (e instanceof PayoffError) return { error: e.message };
       throw e;
     }
+  }
+
+  /** When the loan ends if the customer keeps paying the regular monthly amount. */
+  payoffProjection(loan: LoanFull): QueryOut {
+    const rows = remainingSchedule({ balanceCents: loan.principalBalanceCents, rateBps: loan.interestRateBps, monthlyPiCents: loan.monthlyPrincipalInterestCents, nextDueDate: loan.nextDueDate });
+    const last = rows[rows.length - 1];
+    const interest = rows.reduce((t, r) => t + r.interestCents, 0);
+    const months = rows.length;
+    const years = Math.floor(months / 12);
+    const rest = months % 12;
+    const span = `${years} ${years === 1 ? 'year' : 'years'} and ${rest} ${rest === 1 ? 'month' : 'months'}`;
+    const result = {
+      loanNumber: loan.loanNumber, finalPaymentDate: formatDate(last ? last.dueDate : loan.nextDueDate), paymentsRemaining: months, timeRemaining: span,
+      interestRemaining: formatUsd(interest), principalBalance: formatUsd(loan.principalBalanceCents),
+      note: 'Assumes the regular monthly principal and interest payment continues with no extra payments. Escrow is separate.',
+    };
+    const facts = [loan.loanNumber, result.finalPaymentDate, String(months), String(years), String(rest), formatUsd(interest), formatUsd(loan.principalBalanceCents)];
+    return { result, evidence: [ev('Amortization calculator', loan.loanNumber, 'Projected payoff date', result.finalPaymentDate, facts)] };
   }
 
   amortization(loan: LoanFull, extraCents: Cents): QueryOut | { error: string } {
