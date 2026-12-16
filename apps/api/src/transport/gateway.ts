@@ -35,6 +35,7 @@ class Connection {
   private authTimer: NodeJS.Timeout;
   private stt?: DeepgramStt;
   private warmTimer?: NodeJS.Timeout;
+  private noiseTimer?: NodeJS.Timeout;
   private speech?: SpeechQueue;
   private turnPromise: Promise<unknown> = Promise.resolve();
   private utteranceStartedAt: number | null = null;
@@ -58,7 +59,7 @@ class Connection {
     clearTimeout(this.authTimer);
     this.session?.currentTurn?.abort.abort();
     this.speech?.abort();
-    this.stt?.close(); clearInterval(this.warmTimer);
+    this.stt?.close(); clearInterval(this.warmTimer); clearTimeout(this.noiseTimer);
   }
 
   private async onMessage(data: RawData, isBinary: boolean) {
@@ -160,14 +161,26 @@ class Connection {
     this.stt?.close();
     session.voiceActive = true;
     this.stt = new DeepgramStt(key, this.s.cfg.sttModel, {
-      onPartial: (text) => { this.utteranceStartedAt ??= performance.now(); this.send({ type: 'transcript.partial', text }); },
+      onPartial: (text) => { clearTimeout(this.noiseTimer); this.utteranceStartedAt ??= performance.now(); this.send({ type: 'transcript.partial', text }); },
       onSpeechStarted: () => {
         this.utteranceStartedAt = performance.now();
         // Barge-in: the customer talking over the assistant stops the answer and the audio at once.
         if (session.currentTurn || this.speech?.busy) this.interrupt();
         this.send({ type: 'voice.state', state: 'speech_started' });
+        // A click or a breath starts the voice detector but never produces words. Do not stay in "speaking" for it.
+        clearTimeout(this.noiseTimer);
+        this.noiseTimer = setTimeout(() => {
+          this.utteranceStartedAt = null;
+          if (!session.currentTurn && !this.speech?.busy) this.send({ type: 'voice.state', state: 'listening' });
+        }, 2500);
+      },
+      onSpeechEnded: () => {
+        clearTimeout(this.noiseTimer);
+        this.utteranceStartedAt = null;
+        if (!session.currentTurn && !this.speech?.busy) this.send({ type: 'voice.state', state: 'listening' });
       },
       onFinal: (text) => {
+        clearTimeout(this.noiseTimer);
         const sttMs = this.utteranceStartedAt ? performance.now() - this.utteranceStartedAt : undefined;
         this.utteranceStartedAt = null;
         this.send({ type: 'transcript.final', text });
@@ -181,11 +194,11 @@ class Connection {
         });
       },
       onError: (m) => this.send({ type: 'error', error: { code: 'upstream_unavailable', message: m, retryable: true, requestId: randomUUID() } }),
-      onClose: () => { clearInterval(this.warmTimer); session.voiceActive = false; this.send({ type: 'voice.state', state: 'stopped' }); },
+      onClose: () => { clearInterval(this.warmTimer); clearTimeout(this.noiseTimer); session.voiceActive = false; this.send({ type: 'voice.state', state: 'stopped' }); },
     });
     this.stt.start(sampleRate ?? 16000);
     // Keep the TTS connection warm while the microphone is open; the first spoken sentence is otherwise slow.
-    clearInterval(this.warmTimer);
+    clearInterval(this.warmTimer); clearTimeout(this.noiseTimer);
     this.s.tts?.warm();
     this.warmTimer = setInterval(() => this.s.tts?.warm(), 3000);
     this.send({ type: 'voice.state', state: 'listening' });
@@ -195,7 +208,7 @@ class Connection {
     this.interrupt();
     this.stt?.close();
     this.stt = undefined;
-    clearInterval(this.warmTimer);
+    clearInterval(this.warmTimer); clearTimeout(this.noiseTimer);
     if (this.session) this.session.voiceActive = false;
     this.send({ type: 'voice.state', state: 'stopped' });
   }

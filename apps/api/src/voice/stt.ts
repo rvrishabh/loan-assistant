@@ -4,6 +4,8 @@ export interface SttHandlers {
   onPartial(text: string): void;
   onFinal(text: string): void;
   onSpeechStarted(): void;
+  /** Speech ended without a transcript, for example a cough or a click. */
+  onSpeechEnded(): void;
   onError(message: string): void;
   onClose(): void;
 }
@@ -15,6 +17,8 @@ export interface SttHandlers {
 export class DeepgramStt {
   private ws?: WebSocket;
   private segments: string[] = [];
+  private lastText = '';
+  private silenceTimer?: NodeJS.Timeout;
   private keepAlive?: NodeJS.Timeout;
   private ready: Promise<void> = Promise.resolve();
   private queue: Buffer[] = [];
@@ -42,10 +46,26 @@ export class DeepgramStt {
     this.ready.catch(() => undefined);
   }
 
+  /**
+   * Our own end-of-speech rule. If the transcript stops changing for 1.4 s, the turn starts even when Deepgram's
+   * endpointing has not fired, which happens with a steady noise floor from the microphone.
+   */
+  private armSilence(current: string) {
+    this.lastText = current;
+    clearTimeout(this.silenceTimer);
+    this.silenceTimer = setTimeout(() => {
+      this.segments = this.lastText ? [this.lastText] : [];
+      this.flushFinal();
+    }, 1400);
+  }
+
   private flushFinal() {
+    clearTimeout(this.silenceTimer);
+    this.lastText = '';
     const text = this.segments.join(' ').replace(/\s+/g, ' ').trim();
     this.segments = [];
     if (text) this.h.onFinal(text);
+    else this.h.onSpeechEnded();
   }
 
   private onMessage(raw: string) {
@@ -59,9 +79,11 @@ export class DeepgramStt {
     if (m.is_final) {
       this.segments.push(text);
       if (m.speech_final) this.flushFinal();
-      else this.h.onPartial(this.segments.join(' '));
+      else { const all = this.segments.join(' '); this.h.onPartial(all); this.armSilence(all); }
     } else {
-      this.h.onPartial([...this.segments, text].join(' '));
+      const all = [...this.segments, text].join(' ');
+      this.h.onPartial(all);
+      this.armSilence(all);
     }
   }
 
@@ -73,6 +95,7 @@ export class DeepgramStt {
 
   close() {
     this.closed = true;
+    clearTimeout(this.silenceTimer);
     clearInterval(this.keepAlive);
     try {
       if (this.ws?.readyState === WebSocket.OPEN) this.ws.send(JSON.stringify({ type: 'CloseStream' }));
