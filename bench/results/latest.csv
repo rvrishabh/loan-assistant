@@ -1,0 +1,9 @@
+scenario,mock_delay_ms,n,first_p50,first_p95,first_p99,total_p50,total_p95,total_p99,server_total_p50,tool_p50
+balance_and_due_date,0,30,1.5,2.5,3.7,1.5,2.5,3.7,1,1
+payoff_quote,0,30,1.4,1.6,2.3,1.4,1.6,2.3,1,1
+escrow_increase,0,30,2.6,3,3.2,2.6,3,3.2,2,2
+extra_payment_prepare,0,30,5.5,6.4,7.4,5.5,6.4,7.4,5,5
+balance_and_due_date,80,30,88.9,90.9,91.5,88.9,90.9,91.5,89,87
+payoff_quote,80,30,89.1,92.1,99.5,89.1,92.1,99.5,89,87
+escrow_increase,80,30,177.7,181.1,181.7,177.7,181.1,181.7,177,176
+extra_payment_prepare,80,30,442.8,447.9,449.8,442.8,447.9,449.8,442,441

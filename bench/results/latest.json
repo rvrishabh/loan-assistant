@@ -1,0 +1,239 @@
+{
+  "generatedAt": "2026-12-15T10:37:33.969Z",
+  "env": {
+    "node": "v26.13.0",
+    "os": "darwin 27.2.0",
+    "cpu": "Apple M2 x8",
+    "llm": "replay",
+    "db": "pglite",
+    "transport": "WebSocket text turns",
+    "note": "Replay LLM: measures orchestrator, tools, mocks and verifier. It is not model latency."
+  },
+  "iterations": 30,
+  "scenarios": [
+    {
+      "name": "balance_and_due_date @ mocks +0ms",
+      "n": 30,
+      "firstToken": {
+        "p50": 1.5,
+        "p95": 2.5,
+        "p99": 3.7,
+        "max": 3.7
+      },
+      "total": {
+        "p50": 1.5,
+        "p95": 2.5,
+        "p99": 3.7,
+        "max": 3.7
+      },
+      "serverTotal": {
+        "p50": 1,
+        "p95": 2,
+        "p99": 2,
+        "max": 2
+      },
+      "tools": {
+        "p50": 1,
+        "p95": 1,
+        "p99": 2,
+        "max": 2
+      }
+    },
+    {
+      "name": "payoff_quote @ mocks +0ms",
+      "n": 30,
+      "firstToken": {
+        "p50": 1.4,
+        "p95": 1.6,
+        "p99": 2.3,
+        "max": 2.3
+      },
+      "total": {
+        "p50": 1.4,
+        "p95": 1.6,
+        "p99": 2.3,
+        "max": 2.3
+      },
+      "serverTotal": {
+        "p50": 1,
+        "p95": 1,
+        "p99": 2,
+        "max": 2
+      },
+      "tools": {
+        "p50": 1,
+        "p95": 1,
+        "p99": 2,
+        "max": 2
+      }
+    },
+    {
+      "name": "escrow_increase @ mocks +0ms",
+      "n": 30,
+      "firstToken": {
+        "p50": 2.6,
+        "p95": 3,
+        "p99": 3.2,
+        "max": 3.2
+      },
+      "total": {
+        "p50": 2.6,
+        "p95": 3,
+        "p99": 3.2,
+        "max": 3.2
+      },
+      "serverTotal": {
+        "p50": 2,
+        "p95": 3,
+        "p99": 3,
+        "max": 3
+      },
+      "tools": {
+        "p50": 2,
+        "p95": 2,
+        "p99": 3,
+        "max": 3
+      }
+    },
+    {
+      "name": "extra_payment_prepare @ mocks +0ms",
+      "n": 30,
+      "firstToken": {
+        "p50": 5.5,
+        "p95": 6.4,
+        "p99": 7.4,
+        "max": 7.4
+      },
+      "total": {
+        "p50": 5.5,
+        "p95": 6.4,
+        "p99": 7.4,
+        "max": 7.4
+      },
+      "serverTotal": {
+        "p50": 5,
+        "p95": 6,
+        "p99": 7,
+        "max": 7
+      },
+      "tools": {
+        "p50": 5,
+        "p95": 6,
+        "p99": 7,
+        "max": 7
+      }
+    },
+    {
+      "name": "balance_and_due_date @ mocks +80ms",
+      "n": 30,
+      "firstToken": {
+        "p50": 88.9,
+        "p95": 90.9,
+        "p99": 91.5,
+        "max": 91.5
+      },
+      "total": {
+        "p50": 88.9,
+        "p95": 90.9,
+        "p99": 91.5,
+        "max": 91.5
+      },
+      "serverTotal": {
+        "p50": 89,
+        "p95": 91,
+        "p99": 91,
+        "max": 91
+      },
+      "tools": {
+        "p50": 87,
+        "p95": 89,
+        "p99": 89,
+        "max": 89
+      }
+    },
+    {
+      "name": "payoff_quote @ mocks +80ms",
+      "n": 30,
+      "firstToken": {
+        "p50": 89.1,
+        "p95": 92.1,
+        "p99": 99.5,
+        "max": 99.5
+      },
+      "total": {
+        "p50": 89.1,
+        "p95": 92.1,
+        "p99": 99.5,
+        "max": 99.5
+      },
+      "serverTotal": {
+        "p50": 89,
+        "p95": 91,
+        "p99": 91,
+        "max": 91
+      },
+      "tools": {
+        "p50": 87,
+        "p95": 88,
+        "p99": 89,
+        "max": 89
+      }
+    },
+    {
+      "name": "escrow_increase @ mocks +80ms",
+      "n": 30,
+      "firstToken": {
+        "p50": 177.7,
+        "p95": 181.1,
+        "p99": 181.7,
+        "max": 181.7
+      },
+      "total": {
+        "p50": 177.7,
+        "p95": 181.1,
+        "p99": 181.7,
+        "max": 181.7
+      },
+      "serverTotal": {
+        "p50": 177,
+        "p95": 181,
+        "p99": 181,
+        "max": 181
+      },
+      "tools": {
+        "p50": 176,
+        "p95": 178,
+        "p99": 179,
+        "max": 179
+      }
+    },
+    {
+      "name": "extra_payment_prepare @ mocks +80ms",
+      "n": 30,
+      "firstToken": {
+        "p50": 442.8,
+        "p95": 447.9,
+        "p99": 449.8,
+        "max": 449.8
+      },
+      "total": {
+        "p50": 442.8,
+        "p95": 447.9,
+        "p99": 449.8,
+        "max": 449.8
+      },
+      "serverTotal": {
+        "p50": 442,
+        "p95": 448,
+        "p99": 449,
+        "max": 449
+      },
+      "tools": {
+        "p50": 441,
+        "p95": 446,
+        "p99": 447,
+        "max": 447
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{ "name": "@loan/api", "version": "0.1.0", "private": true, "type": "module",
+  "scripts": { "dev": "tsx watch --env-file-if-exists=../../.env src/main.ts", "start": "tsx --env-file-if-exists=../../.env src/main.ts", "typecheck": "tsc -p . --noEmit" },
+  "dependencies": {
+    "@loan/contracts": "workspace:*", "@loan/db": "workspace:*", "@loan/domain": "workspace:*", "@loan/mocks": "workspace:*",
+    "@nestjs/common": "^11.0.0", "@nestjs/core": "^11.0.0", "@nestjs/platform-express": "^11.0.0",
+    "@supabase/supabase-js": "^2.47.0", "jose": "^6.0.0", "reflect-metadata": "^0.2.2", "rxjs": "^7.8.1", "ws": "^8.18.0", "zod": "^4.0.0" },
+  "devDependencies": { "@types/express": "^5.0.0", "@types/ws": "^8.5.0" } }

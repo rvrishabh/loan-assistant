@@ -1,0 +1,6 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+  - "bench"
+allowBuilds:
+  esbuild: true

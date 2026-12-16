@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loan Assistant — Latency Overlay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E40AF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF6FF',
+        'on-primary-container': '#1E3A8A',
+        'secondary': '#475569',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F1F5F9',
+        'on-secondary-container': '#1E293B',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'surface': '#FFFFFF',
+        'surface-dim': '#F8FAFC',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-dim text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full grid grid-cols-[220px_1fr_340px] relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Navigation Rail -->
+    <aside class="min-h-[1024px] bg-surface-container-low border-r border-outline-variant p-gutter-lg flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-sm px-gutter-sm pt-gutter-xs">
+          <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance</span>
+          </div>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Loan Assistant</span>
+        </div>
+
+        <div class="px-gutter-sm py-gutter-sm bg-surface border border-outline-variant rounded flex items-center gap-gutter-sm">
+          <div class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md">EV</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Elena Vance</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Customer</p>
+          </div>
+        </div>
+
+        <nav aria-label="Workspace navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat_bubble_outline</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Assistant</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Audit</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">speed</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Latency</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-outline-variant">
+        <button type="button" class="w-full inline-flex items-center justify-start gap-gutter-sm px-gutter-md py-gutter-sm bg-surface text-on-surface-variant rounded border border-outline-variant hover:bg-surface-container hover:text-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Center Chat (Dimmed Behind Drawer) -->
+    <main class="min-h-[1024px] bg-surface flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <header class="px-gutter-xl py-gutter-lg border-b border-outline-variant flex items-center justify-between bg-surface">
+        <div class="flex items-center gap-gutter-sm">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Servicing Assistant</h1>
+          <span data-design-text-token="label-md" class="font-label text-label-md px-gutter-sm py-gutter-xs bg-surface-container text-on-surface-variant rounded-full">LN-100231</span>
+        </div>
+      </header>
+
+      <div class="flex-1 overflow-y-auto px-gutter-xl py-gutter-xl">
+        <div class="max-w-[720px] mx-auto flex flex-col gap-gutter-xl">
+          <div class="flex justify-end">
+            <div class="max-w-[540px] bg-primary text-on-primary rounded-md px-gutter-lg py-gutter-md">
+              <p data-design-text-token="body-md" class="font-body text-body-md">How much went toward escrow in my last payment?</p>
+            </div>
+          </div>
+          <div class="max-w-[600px] bg-surface-container-low border border-outline-variant rounded-md px-gutter-lg py-gutter-md flex flex-col gap-gutter-sm">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+              Your Dec 1, 2026 payment allocated <span class="tabular-nums font-medium">$412.50</span> to escrow.
+            </p>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface text-on-surface-variant border border-outline-variant rounded-full">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Escrow analysis</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="px-gutter-xl py-gutter-lg border-t border-outline-variant bg-surface">
+        <form class="max-w-[720px] mx-auto flex items-center gap-gutter-md" onsubmit="event.preventDefault();">
+          <div class="flex-1 flex items-center gap-gutter-sm bg-surface-container-low border border-outline-variant rounded-md px-gutter-md py-gutter-sm">
+            <input type="text" placeholder="Ask about your balance, escrow, or schedule a payment..." aria-label="Message Loan Assistant" class="w-full bg-transparent border-0 p-0 text-body-md text-on-surface placeholder:text-outline focus:ring-0">
+            <button type="submit" aria-label="Send message" class="inline-flex items-center justify-center w-9 h-9 bg-primary text-on-primary rounded shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_upward</span>
+            </button>
+          </div>
+          <button type="button" aria-label="Start voice mode" class="inline-flex items-center justify-center w-12 h-12 bg-primary text-on-primary rounded-full shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">mic</span>
+          </button>
+        </form>
+      </footer>
+    </main>
+
+    <!-- Right Panel: Latency Drawer Opened Over Right Side -->
+    <aside aria-label="Latency drawer" class="min-h-[1024px] bg-surface border-l border-outline-variant p-gutter-xl flex flex-col gap-gutter-xl z-20" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <header class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Turn latency</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Total: 949 ms</span>
+        </div>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close latency drawer" class="inline-flex items-center justify-center w-9 h-9 bg-surface text-on-surface-variant rounded border border-outline-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- Horizontal Timeline of Spans -->
+      <section class="flex flex-col gap-gutter-md">
+        <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Last turn spans</h3>
+
+        <!-- Combined Horizontal Bar -->
+        <div class="w-full h-3 rounded-full bg-surface-container flex overflow-hidden border border-outline-variant" aria-label="Latency span proportions">
+          <div class="h-full bg-primary" style="width: 15%" title="Speech to text: 142 ms"></div>
+          <div class="h-full bg-on-primary-container" style="width: 40%" title="Model: 380 ms"></div>
+          <div class="h-full bg-success" style="width: 23%" title="Tools: 215 ms"></div>
+          <div class="h-full bg-warning" style="width: 10%" title="Verifier: 94 ms"></div>
+          <div class="h-full bg-secondary" style="width: 12%" title="Text to speech: 118 ms"></div>
+        </div>
+
+        <!-- Span Breakdown List -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between py-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Speech to text</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">142 ms</span>
+          </div>
+
+          <div class="flex items-center justify-between py-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-on-primary-container"></span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Model</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">380 ms</span>
+          </div>
+
+          <div class="flex items-center justify-between py-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-success"></span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Tools</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">215 ms</span>
+          </div>
+
+          <div class="flex items-center justify-between py-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-warning"></span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Verifier</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">94 ms</span>
+          </div>
+
+          <div class="flex items-center justify-between py-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Text to speech</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">118 ms</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Small Card with p50, p95, p99 -->
+      <article class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Session percentiles</h3>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="bg-surface border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">p50</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">820 ms</span>
+          </div>
+          <div class="bg-surface border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">p95</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">1,340 ms</span>
+          </div>
+          <div class="bg-surface border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">p99</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">1,890 ms</span>
+          </div>
+        </div>
+      </article>
+    </aside>
+
+  </div>
+
+
+</body></html>

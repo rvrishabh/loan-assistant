@@ -1,0 +1,3 @@
+{ "name": "@loan/mocks", "version": "0.1.0", "private": true, "type": "module", "main": "src/index.ts", "types": "src/index.ts",
+  "scripts": { "typecheck": "tsc -p . --noEmit" },
+  "dependencies": { "@loan/contracts": "workspace:*", "@loan/db": "workspace:*", "@loan/domain": "workspace:*", "fastify": "^5.2.0", "zod": "^4.0.0" } }

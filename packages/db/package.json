@@ -1,0 +1,4 @@
+{ "name": "@loan/db", "version": "0.1.0", "private": true, "type": "module", "main": "src/index.ts", "types": "src/index.ts",
+  "scripts": { "typecheck": "tsc -p . --noEmit", "migrate": "tsx --env-file-if-exists=../../.env src/cli.ts migrate", "seed": "tsx --env-file-if-exists=../../.env src/cli.ts seed" },
+  "dependencies": { "@loan/domain": "workspace:*", "@electric-sql/pglite": "^0.3.0", "pg": "^8.13.0", "@supabase/supabase-js": "^2.47.0" },
+  "devDependencies": { "@types/pg": "^8.11.0" } }

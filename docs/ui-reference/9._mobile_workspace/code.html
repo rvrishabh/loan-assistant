@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loan Assistant — Mobile Workspace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E40AF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF6FF',
+        'on-primary-container': '#1E3A8A',
+        'secondary': '#475569',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F1F5F9',
+        'on-secondary-container': '#1E293B',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'surface': '#FFFFFF',
+        'surface-dim': '#F8FAFC',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes cursor-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    .typing-cursor { display: inline-block; width: 2px; height: 15px; background-color: #1E40AF; vertical-align: text-bottom; margin-left: 2px; animation: cursor-blink 1s infinite; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Top Bar + Collapsible Loan Summary Card -->
+    <header class="bg-surface border-b border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance</span>
+          </div>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Loan Assistant</span>
+        </div>
+        <button type="button" aria-label="Open menu" class="w-9 h-9 rounded border border-outline-variant flex items-center justify-center text-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Collapsible Loan Summary Card -->
+      <article class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <button type="button" onclick="toggleMobileLoan()" aria-expanded="true" aria-controls="mobile-loan-details" class="w-full flex items-center justify-between gap-gutter-sm text-left">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">LN-100231</span>
+            <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-success-container text-on-success-container rounded-full">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Current</span>
+            </span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">$284,120.45</span>
+            <span id="mobile-loan-chevron" class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">expand_less</span>
+          </div>
+        </button>
+
+        <div id="mobile-loan-details" class="pt-gutter-sm border-t border-outline-variant grid grid-cols-2 gap-gutter-sm">
+          <div class="col-span-2">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">418 Oakridge Ave, Austin, TX 78704</p>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Monthly payment</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface font-medium tabular-nums">$2,140.80</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Escrow balance</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface font-medium tabular-nums">$3,420.15</span>
+          </div>
+        </div>
+      </article>
+    </header>
+
+    <!-- Full-Screen Chat Stream -->
+    <main class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Customer Bubble -->
+      <div class="flex justify-end">
+        <div class="max-w-[85%] bg-primary text-on-primary rounded-md px-gutter-md py-gutter-sm">
+          <p data-design-text-token="body-md" class="font-body text-body-md">How much went toward escrow in my last payment?</p>
+        </div>
+      </div>
+
+      <!-- Assistant Bubble with Source Chips -->
+      <div class="flex flex-col items-start gap-gutter-xs">
+        <div class="max-w-[92%] bg-surface-container-low border border-outline-variant rounded-md px-gutter-md py-gutter-sm flex flex-col gap-gutter-sm">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+            Your Dec 1, 2026 payment of <span class="tabular-nums font-medium">$2,140.80</span> allocated <span class="tabular-nums font-medium">$412.50</span> to escrow. Your current escrow balance is <span class="tabular-nums font-medium">$3,420.15</span> with no shortage.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface text-on-surface-variant border border-outline-variant rounded-full">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Loan servicing, Transactions</span>
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface text-on-surface-variant border border-outline-variant rounded-full">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Escrow analysis</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tool Status Line -->
+      <div class="flex items-center gap-gutter-xs px-gutter-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">sync</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">Checking payment history...</span>
+      </div>
+
+      <!-- Streaming Assistant Bubble -->
+      <div class="flex flex-col items-start">
+        <div class="max-w-[92%] bg-surface-container-low border border-outline-variant rounded-md px-gutter-md py-gutter-sm">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+            Would you like to apply an extra principal payment today?<span class="typing-cursor" aria-hidden="true"></span>
+          </p>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Bottom Mobile Composer + Microphone -->
+    <footer class="p-gutter-md border-t border-outline-variant bg-surface">
+      <form class="flex items-center gap-gutter-sm" onsubmit="event.preventDefault();">
+        <div class="flex-1 flex items-center gap-gutter-xs bg-surface-container-low border border-outline-variant rounded-md px-gutter-md py-gutter-sm">
+          <input type="text" placeholder="Ask Loan Assistant..." aria-label="Message Loan Assistant" class="w-full bg-transparent border-0 p-0 text-body-md text-on-surface placeholder:text-outline focus:ring-0">
+          <button type="submit" aria-label="Send message" class="inline-flex items-center justify-center w-8 h-8 bg-primary text-on-primary rounded shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_upward</span>
+          </button>
+        </div>
+        <button type="button" aria-label="Start voice mode" class="inline-flex items-center justify-center w-11 h-11 bg-primary text-on-primary rounded-full border border-primary shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mic</span>
+        </button>
+      </form>
+    </footer>
+
+  </div>
+
+  <script>
+    function toggleMobileLoan() {
+      const details = document.getElementById('mobile-loan-details');
+      const chevron = document.getElementById('mobile-loan-chevron');
+      if (details.hasAttribute('hidden')) {
+        details.removeAttribute('hidden');
+        chevron.textContent = 'expand_less';
+      } else {
+        details.setAttribute('hidden', '');
+        chevron.textContent = 'expand_more';
+      }
+    }
+  </script>
+
+
+</body></html>

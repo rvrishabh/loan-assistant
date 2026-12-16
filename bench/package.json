@@ -1,0 +1,4 @@
+{ "name": "@loan/bench", "version": "0.1.0", "private": true, "type": "module",
+  "scripts": { "bench": "tsx --env-file-if-exists=../.env src/cli.ts", "typecheck": "tsc -p . --noEmit" },
+  "dependencies": { "@loan/contracts": "workspace:*", "ws": "^8.18.0", "@supabase/supabase-js": "^2.47.0" },
+  "devDependencies": { "@types/ws": "^8.5.0" } }

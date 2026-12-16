@@ -1,0 +1,414 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loan Assistant — Main Workspace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E40AF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF6FF',
+        'on-primary-container': '#1E3A8A',
+        'secondary': '#475569',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F1F5F9',
+        'on-secondary-container': '#1E293B',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'surface': '#FFFFFF',
+        'surface-dim': '#F8FAFC',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes cursor-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    .typing-cursor { display: inline-block; width: 2px; height: 15px; background-color: #1E40AF; vertical-align: text-bottom; margin-left: 2px; animation: cursor-blink 1s infinite; }
+  </style>
+</head>
+<body class="bg-surface-dim text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full grid grid-cols-[220px_1fr_340px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Navigation Rail -->
+    <aside class="min-h-[1024px] bg-surface-container-low border-r border-outline-variant p-gutter-lg flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Logo -->
+        <div class="flex items-center gap-gutter-sm px-gutter-sm pt-gutter-xs">
+          <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance</span>
+          </div>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Loan Assistant</span>
+        </div>
+
+        <!-- Customer Name -->
+        <div class="px-gutter-sm py-gutter-sm bg-surface border border-outline-variant rounded flex items-center gap-gutter-sm">
+          <div class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md">EV</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Elena Vance</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Customer</p>
+          </div>
+        </div>
+
+        <!-- Nav Links -->
+        <nav aria-label="Workspace navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat_bubble_outline</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Assistant</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Audit</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">speed</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Latency</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sign Out -->
+      <div class="pt-gutter-lg border-t border-outline-variant">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-start gap-gutter-sm px-gutter-md py-gutter-sm bg-surface text-on-surface-variant rounded border border-outline-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Center Chat Area -->
+    <main class="min-h-[1024px] bg-surface flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Chat Header -->
+      <header class="px-gutter-xl py-gutter-lg border-b border-outline-variant flex items-center justify-between gap-gutter-md bg-surface">
+        <div class="flex items-center gap-gutter-sm">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Servicing Assistant</h1>
+          <span data-design-text-token="label-md" class="font-label text-label-md px-gutter-sm py-gutter-xs bg-surface-container text-on-surface-variant rounded-full">LN-100231</span>
+        </div>
+        <!-- Chat State Switcher (Active / Empty / Loading / Error) -->
+        <div class="inline-flex items-center bg-surface-container-low border border-outline-variant rounded p-gutter-xs gap-gutter-xs" role="tablist" aria-label="Chat state preview">
+          <button type="button" onclick="setChatState(&#39;active&#39;)" id="tab-active" class="px-gutter-sm py-gutter-xs rounded bg-surface text-on-surface border border-outline-variant font-label text-label-md">Active</button>
+          <button type="button" onclick="setChatState(&#39;empty&#39;)" id="tab-empty" class="px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:text-on-surface font-label text-label-md">Empty</button>
+          <button type="button" onclick="setChatState(&#39;loading&#39;)" id="tab-loading" class="px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:text-on-surface font-label text-label-md">Loading</button>
+          <button type="button" onclick="setChatState(&#39;error&#39;)" id="tab-error" class="px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:text-on-surface font-label text-label-md">Error</button>
+        </div>
+      </header>
+
+      <!-- Chat Message Stream: ACTIVE STATE -->
+      <div id="chat-state-active" class="flex-1 overflow-y-auto px-gutter-xl py-gutter-xl">
+        <div class="max-w-[720px] mx-auto flex flex-col gap-gutter-xl">
+
+          <!-- Customer Message -->
+          <div class="flex justify-end">
+            <div class="max-w-[540px] bg-primary text-on-primary rounded-md px-gutter-lg py-gutter-md">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">How much went toward escrow in my last payment, and can I make an extra $500.00 principal payment today?</p>
+            </div>
+          </div>
+
+          <!-- Assistant Message with Source Chips -->
+          <div class="flex flex-col items-start gap-gutter-sm">
+            <div class="max-w-[600px] bg-surface-container-low border border-outline-variant rounded-md px-gutter-lg py-gutter-md flex flex-col gap-gutter-sm">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                Your Dec 1, 2026 payment of <span class="tabular-nums font-medium">$2,140.80</span> allocated <span class="tabular-nums font-medium">$412.50</span> to your escrow account, bringing your current escrow balance to <span class="tabular-nums font-medium">$3,420.15</span> with no shortage.
+              </p>
+              <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs">
+                <span data-component-id="badge-source" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface text-on-surface-variant border border-outline-variant rounded-full">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">description</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Loan servicing, Transactions</span>
+                </span>
+                <span data-component-id="badge-source" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface text-on-surface-variant border border-outline-variant rounded-full">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">account_balance_wallet</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Escrow analysis</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tool Status Line -->
+          <div class="flex items-center gap-gutter-sm px-gutter-sm text-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">sync</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Checking payment history...</span>
+          </div>
+
+          <!-- Streaming Assistant Message with Typing Cursor -->
+          <div class="flex flex-col items-start gap-gutter-sm">
+            <div class="max-w-[600px] bg-surface-container-low border border-outline-variant rounded-md px-gutter-lg py-gutter-md">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                Yes, you are eligible to apply an extra <span class="tabular-nums font-medium">$500.00</span> principal-only payment to loan <span class="font-mono text-mono-md">LN-100231</span> from your linked checking account ending in <span class="tabular-nums font-medium">4417</span>. Preparing your confirmation card now<span class="typing-cursor" aria-hidden="true"></span>
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Chat Message Stream: EMPTY STATE -->
+      <div id="chat-state-empty" hidden class="flex-1 overflow-y-auto px-gutter-xl py-gutter-xl flex items-center justify-center">
+        <div class="max-w-[440px] w-full bg-surface-container-low border border-outline-variant rounded-md p-section flex flex-col items-center text-center gap-gutter-lg">
+          <div class="w-11 h-11 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">forum</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Ask about your loan or make a payment</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Review escrow balances, check recent transactions, or schedule an extra principal payment.</p>
+          </div>
+          <div class="flex flex-wrap justify-center gap-gutter-sm">
+            <button type="button" class="px-gutter-md py-gutter-xs bg-surface border border-outline-variant rounded-full text-body-sm text-on-surface hover:bg-surface-container">Check escrow balance</button>
+            <button type="button" class="px-gutter-md py-gutter-xs bg-surface border border-outline-variant rounded-full text-body-sm text-on-surface hover:bg-surface-container">Pay $500 extra principal</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat Message Stream: LOADING STATE -->
+      <div id="chat-state-loading" hidden class="flex-1 overflow-y-auto px-gutter-xl py-gutter-xl">
+        <div class="max-w-[720px] mx-auto flex flex-col gap-gutter-lg">
+          <div class="flex justify-end">
+            <div class="max-w-[420px] bg-primary text-on-primary rounded-md px-gutter-lg py-gutter-md">
+              <p data-design-text-token="body-md" class="font-body text-body-md">Show my recent payment breakdown for LN-100231.</p>
+            </div>
+          </div>
+          <div class="max-w-[540px] bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm text-on-surface-variant">
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">hourglass_top</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Retrieving loan servicing ledger...</span>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="h-3.5 w-11/12 bg-surface-container-high rounded"></div>
+              <div class="h-3.5 w-4/5 bg-surface-container-high rounded"></div>
+              <div class="h-3.5 w-2/3 bg-surface-container-high rounded"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat Message Stream: ERROR STATE -->
+      <div id="chat-state-error" hidden class="flex-1 overflow-y-auto px-gutter-xl py-gutter-xl flex items-center justify-center">
+        <div class="max-w-[480px] w-full bg-error-container border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm text-on-error-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">error_outline</span>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm">Unable to load conversation</h2>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-error-container">We could not connect to the loan servicing assistant right now. Your loan balances and scheduled payments are unaffected.</p>
+          <div>
+            <button type="button" onclick="setChatState(&#39;active&#39;)" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-surface text-on-surface rounded border border-outline-variant hover:bg-surface-container-low">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Retry connection</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Composer -->
+      <footer class="px-gutter-xl py-gutter-lg border-t border-outline-variant bg-surface">
+        <form class="max-w-[720px] mx-auto flex items-center gap-gutter-md" onsubmit="event.preventDefault();">
+          <div class="flex-1 flex items-center gap-gutter-sm bg-surface-container-low border border-outline-variant rounded-md px-gutter-md py-gutter-sm focus-within:border-primary focus-within:ring-1 focus-within:ring-primary">
+            <input type="text" placeholder="Ask about your balance, escrow, or schedule a payment..." aria-label="Message Loan Assistant" class="w-full bg-transparent border-0 p-0 text-body-md text-on-surface placeholder:text-outline focus:ring-0">
+            <button data-component-id="button-send" data-component-type="button" data-component-variant="primary" type="submit" aria-label="Send message" class="inline-flex items-center justify-center w-9 h-9 bg-primary text-on-primary rounded hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_upward</span>
+            </button>
+          </div>
+          <button data-component-id="button-mic" data-component-type="button" data-component-variant="icon" type="button" aria-label="Start voice mode" class="inline-flex items-center justify-center w-12 h-12 bg-primary text-on-primary rounded-full border border-primary hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">mic</span>
+          </button>
+        </form>
+      </footer>
+    </main>
+
+    <!-- Right Panel: 340px Loan Summary -->
+    <aside class="min-h-[1024px] bg-surface-container-low border-l border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="loan-switcher" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Active loan</label>
+        <select id="loan-switcher" onchange="switchLoan(this.value)" class="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-variant rounded text-label-lg focus:border-primary focus:ring-1 focus:ring-primary">
+          <option value="LN-100231" selected>LN-100231 · 418 Oakridge Ave</option>
+          <option value="LN-100488">LN-100488 · 902 Cedar Creek Rd</option>
+        </select>
+      </div>
+
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span id="loan-number" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">LN-100231</span>
+            <p id="loan-address" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">418 Oakridge Ave, Austin, TX 78704</p>
+          </div>
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-success-container text-on-success-container rounded-full shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Current</span>
+          </span>
+        </header>
+
+        <div class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-outline-variant">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Principal balance</span>
+          <span id="loan-principal" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">$284,120.45</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md pt-gutter-md border-t border-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Interest rate</span>
+            <span id="loan-rate" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tabular-nums">5.875%</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Monthly payment</span>
+            <span id="loan-payment" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tabular-nums">$2,140.80</span>
+          </div>
+          <div class="col-span-2 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Next due date</span>
+            <span id="loan-due" data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">Jan 1, 2027</span>
+          </div>
+        </div>
+
+        <!-- Escrow Mini Section -->
+        <section class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Escrow summary</h2>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Balance</span>
+            <span id="escrow-balance" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface font-medium tabular-nums">$3,420.15</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Monthly amount</span>
+            <span id="escrow-monthly" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface font-medium tabular-nums">$412.50</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Shortage</span>
+            <span id="escrow-shortage" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface font-medium tabular-nums">$0.00</span>
+          </div>
+        </section>
+      </article>
+    </aside>
+
+  </div>
+
+  <script>
+    const LOANS = {
+      'LN-100231': {
+        number: 'LN-100231',
+        address: '418 Oakridge Ave, Austin, TX 78704',
+        principal: '$284,120.45',
+        rate: '5.875%',
+        payment: '$2,140.80',
+        due: 'Jan 1, 2027',
+        escrowBalance: '$3,420.15',
+        escrowMonthly: '$412.50',
+        escrowShortage: '$0.00'
+      },
+      'LN-100488': {
+        number: 'LN-100488',
+        address: '902 Cedar Creek Rd, Round Rock, TX 78664',
+        principal: '$142,890.00',
+        rate: '6.125%',
+        payment: '$1,185.40',
+        due: 'Jan 1, 2027',
+        escrowBalance: '$1,890.00',
+        escrowMonthly: '$245.00',
+        escrowShortage: '$120.00'
+      }
+    };
+
+    function switchLoan(id) {
+      const loan = LOANS[id];
+      if (!loan) return;
+      document.getElementById('loan-number').textContent = loan.number;
+      document.getElementById('loan-address').textContent = loan.address;
+      document.getElementById('loan-principal').textContent = loan.principal;
+      document.getElementById('loan-rate').textContent = loan.rate;
+      document.getElementById('loan-payment').textContent = loan.payment;
+      document.getElementById('loan-due').textContent = loan.due;
+      document.getElementById('escrow-balance').textContent = loan.escrowBalance;
+      document.getElementById('escrow-monthly').textContent = loan.escrowMonthly;
+      document.getElementById('escrow-shortage').textContent = loan.escrowShortage;
+    }
+
+    function setChatState(state) {
+      ['active', 'empty', 'loading', 'error'].forEach(s => {
+        const panel = document.getElementById('chat-state-' + s);
+        const tab = document.getElementById('tab-' + s);
+        if (s === state) {
+          panel.removeAttribute('hidden');
+          tab.className = 'px-gutter-sm py-gutter-xs rounded bg-surface text-on-surface border border-outline-variant font-label text-label-md';
+        } else {
+          panel.setAttribute('hidden', '');
+          tab.className = 'px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:text-on-surface font-label text-label-md';
+        }
+      });
+    }
+  </script>
+
+
+</body></html>
