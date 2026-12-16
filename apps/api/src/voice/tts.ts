@@ -4,6 +4,12 @@ import type { Trace } from '../core/telemetry';
 export class DeepgramTts {
   constructor(private readonly key: string, private readonly model: string) {}
 
+  /** Opens (or keeps open) the HTTPS connection, so the first sentence does not pay for the TLS handshake. */
+  warm() {
+    fetch('https://api.deepgram.com/v1/speak', { method: 'OPTIONS', headers: { Authorization: `Token ${this.key}` }, signal: AbortSignal.timeout(4000) })
+      .then((r) => r.body?.cancel()).catch(() => undefined);
+  }
+
   async *synthesize(text: string, signal: AbortSignal): AsyncGenerator<Buffer> {
     const url = `https://api.deepgram.com/v1/speak?model=${encodeURIComponent(this.model)}&encoding=linear16&sample_rate=24000&container=none`;
     const res = await fetch(url, {

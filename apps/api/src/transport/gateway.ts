@@ -34,6 +34,7 @@ class Connection {
   private token = '';
   private authTimer: NodeJS.Timeout;
   private stt?: DeepgramStt;
+  private warmTimer?: NodeJS.Timeout;
   private speech?: SpeechQueue;
   private turnPromise: Promise<unknown> = Promise.resolve();
   private utteranceStartedAt: number | null = null;
@@ -57,7 +58,7 @@ class Connection {
     clearTimeout(this.authTimer);
     this.session?.currentTurn?.abort.abort();
     this.speech?.abort();
-    this.stt?.close();
+    this.stt?.close(); clearInterval(this.warmTimer);
   }
 
   private async onMessage(data: RawData, isBinary: boolean) {
@@ -180,9 +181,13 @@ class Connection {
         });
       },
       onError: (m) => this.send({ type: 'error', error: { code: 'upstream_unavailable', message: m, retryable: true, requestId: randomUUID() } }),
-      onClose: () => { session.voiceActive = false; this.send({ type: 'voice.state', state: 'stopped' }); },
+      onClose: () => { clearInterval(this.warmTimer); session.voiceActive = false; this.send({ type: 'voice.state', state: 'stopped' }); },
     });
     this.stt.start(sampleRate ?? 16000);
+    // Keep the TTS connection warm while the microphone is open; the first spoken sentence is otherwise slow.
+    clearInterval(this.warmTimer);
+    this.s.tts?.warm();
+    this.warmTimer = setInterval(() => this.s.tts?.warm(), 3000);
     this.send({ type: 'voice.state', state: 'listening' });
   }
 
@@ -190,6 +195,7 @@ class Connection {
     this.interrupt();
     this.stt?.close();
     this.stt = undefined;
+    clearInterval(this.warmTimer);
     if (this.session) this.session.voiceActive = false;
     this.send({ type: 'voice.state', state: 'stopped' });
   }
