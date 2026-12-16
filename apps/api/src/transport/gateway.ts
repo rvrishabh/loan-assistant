@@ -161,12 +161,17 @@ class Connection {
     this.stt?.close();
     session.voiceActive = true;
     this.stt = new DeepgramStt(key, this.s.cfg.sttModel, {
-      onPartial: (text) => { clearTimeout(this.noiseTimer); this.utteranceStartedAt ??= performance.now(); this.send({ type: 'transcript.partial', text }); },
+      onPartial: (text) => {
+        clearTimeout(this.noiseTimer);
+        this.utteranceStartedAt ??= performance.now();
+        // Barge-in needs real words. A noise blip or a breath must not cancel the answer that is being prepared.
+        const words = text.split(/\s+/).filter(Boolean).length;
+        if ((session.currentTurn || this.speech?.busy) && words >= 3) this.interrupt();
+        this.send({ type: 'transcript.partial', text });
+      },
       onSpeechStarted: () => {
         this.utteranceStartedAt = performance.now();
-        // Barge-in: the customer talking over the assistant stops the answer and the audio at once.
-        if (session.currentTurn || this.speech?.busy) this.interrupt();
-        this.send({ type: 'voice.state', state: 'speech_started' });
+        if (!session.currentTurn && !this.speech?.busy) this.send({ type: 'voice.state', state: 'speech_started' });
         // A click or a breath starts the voice detector but never produces words. Do not stay in "speaking" for it.
         clearTimeout(this.noiseTimer);
         this.noiseTimer = setTimeout(() => {
