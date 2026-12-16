@@ -1,5 +1,5 @@
 { "name": "@loan/web", "version": "0.1.0", "private": true, "type": "module",
-  "scripts": { "dev": "vite", "build": "tsc -p . --noEmit && vite build", "preview": "vite preview", "typecheck": "tsc -p . --noEmit" },
+  "scripts": { "dev": "vite", "build": "tsc -p . --noEmit && vite build && cp dist/index.html dist/404.html", "preview": "vite preview", "typecheck": "tsc -p . --noEmit" },
   "dependencies": {
     "@loan/contracts": "workspace:*", "@loan/domain": "workspace:*",
     "@hookform/resolvers": "^5.0.0", "@supabase/supabase-js": "^2.47.0",
